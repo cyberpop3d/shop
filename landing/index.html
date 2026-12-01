@@ -40,7 +40,7 @@
 .print-notice{border-left:2px solid var(--accent);padding:4px 0 4px 16px;margin-top:26px}.print-notice h3{font-size:14px;margin:0 0 7px}
 .guide-links{display:flex;flex-wrap:wrap;gap:12px 24px;padding:26px 0;color:var(--muted);font-size:13px}.guide-links a:hover{color:var(--ink)}
 .guide-footer{border-top:1px solid var(--line);padding:23px 0 36px;display:flex;align-items:center;justify-content:space-between;gap:15px;color:var(--muted);font-size:12px}.guide-footer strong{font-size:17px;color:var(--ink);letter-spacing:-.04em}
-.guide-page :focus-visible,.guide-header :focus-visible,.guide-gate :focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.guide-page :focus-visible,.guide-header :focus-visible,.guide-gate :focus-visible{outline:1px solid #a18af9;outline-offset:3px}.guide-title:focus{outline:none}
 html.gate-open{overflow:hidden}.guide-gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:#090b10;clip-path:circle(150% at var(--rx,50%) var(--ry,50%));transition:clip-path .85s cubic-bezier(.76,0,.24,1),opacity .55s ease;--px:50%;--py:50%;--rx:50%;--ry:50%}
 .guide-gate.leaving{clip-path:circle(0% at var(--rx) var(--ry));opacity:.15;pointer-events:none}
 .gate-field{position:absolute;inset:-18%;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at var(--px) var(--py),#3d415d 0%,#202735 21%,transparent 53%),radial-gradient(ellipse at 72% 25%,#4e293b 0%,transparent 39%),radial-gradient(ellipse at 20% 75%,#192e49 0%,transparent 48%),#090b10;filter:blur(40px);transform:scale(1.08);transition:filter .65s,transform 1s;animation:field-drift 15s ease-in-out infinite alternate}
@@ -109,7 +109,7 @@ applyLanguage(getLanguage());
 select.addEventListener("change",()=>{try{localStorage.setItem("cyberpop-language",select.value)}catch(e){}applyLanguage(select.value);});
 const gate=document.getElementById("guide-gate"),content=document.getElementById("guide-content"),begin=document.getElementById("begin-guide");
 const params=new URLSearchParams(location.search);
-document.getElementById("finish-guide").addEventListener("click",()=>{document.cookie="cyberpop_guide_complete=1; Domain=cyberpopstudio.com; Path=/; Max-Age=31536000; SameSite=Lax; Secure";try{localStorage.setItem("cyberpop-guide-complete","1")}catch(e){}});
+
 if(params.get("start")==="1"){params.delete("start");history.replaceState(null,"",location.pathname+(params.size?"?"+params.toString():"")+location.hash);return;}
 if(location.hash&&params.get("reopen")!=="1")return;
 gate.hidden=false;content.inert=true;document.documentElement.classList.add("gate-open");
