@@ -144,7 +144,6 @@ document.addEventListener('click', event => {
 });
 const cyberpopDefaultLabels = {
   en: {eyebrow:"START HERE · RECOMMENDED",title:"CyberPOP Default Print Settings",description:"The Cyberpop starting profile for 0.20 mm PLA prints. Organic tree supports, 35° threshold and easy-to-remove interfaces.",download:"DOWNLOAD PROFILE",hint:"Choose a compatible Bambu Lab 0.4 mm nozzle printer. Import with File → Import → Import Configs."},
-  tr: {eyebrow:"BURADAN BAŞLA · ÖNERİLEN",title:"CyberPOP Default Print Settings",description:"0,20 mm PLA baskılar için Cyberpop başlangıç profili. Organic tree support, 35° threshold ve kolay sökülebilen ara yüzeyler.",download:"PROFİLİ İNDİR",hint:"0,4 mm nozullu uyumlu Bambu Lab yazıcısı seç. File → Import → Import Configs ile içe aktar."},
   pt: {eyebrow:"COMECE AQUI · RECOMENDADO",title:"CyberPOP Default Print Settings",description:"Perfil Cyberpop para PLA em 0,20 mm, com suportes orgânicos em árvore e ângulo de 35°.",download:"BAIXAR PERFIL",hint:"Selecione uma impressora Bambu Lab com bico de 0,4 mm. Importe em File → Import → Import Configs."},
   es: {eyebrow:"EMPIEZA AQUÍ · RECOMENDADO",title:"CyberPOP Default Print Settings",description:"Perfil Cyberpop para PLA de 0,20 mm, con soportes orgánicos en árbol y un umbral de 35°.",download:"DESCARGAR PERFIL",hint:"Selecciona una impresora Bambu Lab compatible con boquilla de 0,4 mm. Importa en File → Import → Import Configs."},
   de: {eyebrow:"HIER STARTEN · EMPFOHLEN",title:"CyberPOP Default Print Settings",description:"Cyberpop-Startprofil für PLA-Drucke mit 0,20 mm. Organische Baumstützen und 35° Schwelle.",download:"PROFIL LADEN",hint:"Wähle einen Bambu-Lab-Drucker mit 0,4-mm-Düse. Import über File → Import → Import Configs."},
@@ -156,7 +155,7 @@ const cyberpopDefaultLabels = {
 
 function currentLanguage() {
   const selected = document.querySelector(".language-select select")?.value;
-  const stored = window.localStorage.getItem("cyberpop-language");
+  let stored; try { stored = window.localStorage.getItem("cyberpop-language"); } catch (e) {}
   const current = document.documentElement.lang;
   return [selected, stored, current, "en"].find(code => cyberpopDefaultLabels[code]) || "en";
 }
@@ -165,7 +164,6 @@ function createPrintSettingsSection(language = currentLanguage()) {
   const d = cyberpopDefaultLabels[language] || cyberpopDefaultLabels.en;
   const installNote = {
     en: "Download the JSON for your slicer, then use File → Import → Import Configs. Select a compatible Bambu Lab printer with a 0.4 mm nozzle and choose CyberPOP Default Settings under Process.",
-    tr: "Kullandığın dilimleyici için JSON dosyasını indir ve File → Import → Import Configs üzerinden içe aktar. 0,4 mm nozullu uyumlu Bambu Lab yazıcı seçip Process bölümünde CyberPOP Default Settings profilini kullan.",
     pt: "Baixe o JSON do seu slicer e importe em File → Import → Import Configs. Escolha uma impressora Bambu Lab com bico de 0,4 mm e selecione CyberPOP Default Settings em Process.",
     es: "Descarga el JSON de tu laminador e impórtalo desde File → Import → Import Configs. Selecciona una impresora Bambu Lab con boquilla de 0,4 mm y el perfil CyberPOP Default Settings en Process.",
     de: "Lade die JSON-Datei für deinen Slicer herunter und importiere sie über File → Import → Import Configs. Wähle einen kompatiblen Bambu Lab Drucker mit 0,4-mm-Düse und CyberPOP Default Settings unter Process.",
@@ -183,7 +181,7 @@ function createPrintSettingsSection(language = currentLanguage()) {
     <div class="print-settings-hero">
       <div class="print-settings-intro">
         <p class="eyebrow">CYBERPOP / BAMBU STUDIO + ORCASLICER</p>
-        <h2>CYBERPOP DEFAULT<br>PRINT SETTINGS.</h2>
+        <h2>Print settings</h2>
         <p class="print-settings-lede">${d.description} The same support settings, adapted to each Bambu printer. Choose your printer below before downloading.</p>
       </div>
       <div class="cyberpop-default-downloads" aria-label="CyberPOP default profile downloads">
@@ -197,7 +195,7 @@ function createPrintSettingsSection(language = currentLanguage()) {
     <div class="cyberpop-default">
       <div class="cyberpop-default-heading">
         <p class="eyebrow">${d.eyebrow}</p>
-        <h3>ONE STANDARD. MULTIPLE PRINTERS.</h3>
+        <h3>Profile details</h3>
         <p>${installNote[language] || installNote.en}</p>
       </div>
       <div class="cyberpop-default-specs">
