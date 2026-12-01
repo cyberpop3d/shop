@@ -2,6 +2,8 @@ import { supabase,initChrome,getSiteMediaSlots,monthLabel,stateMarkup,mediaMarku
 import {mosaicMedia} from '/collection-mosaic.js';
 import {fetchLiveCultsCatalog,mergeLiveCults} from '/cults-live.js';
 
+import {findListing,previewAttrs,installPublicPreview} from '/public-preview.js';
+installPublicPreview();
 const collectionHref=c=>'/collection?slug='+encodeURIComponent(c.slug);
 const month=c=>monthLabel(c.starts_on);
 const curatedCover=c=>/^2026-(04|05|06|07|08|09|10)$/.test(c.slug||'')?'/images/cults/'+c.slug+'.webp':'';
@@ -23,8 +25,8 @@ function productCard(p,index){
   const collectionName=p.collection_name||'CyberPop Collection';
   const label=p.display_label||p.public_title||'CyberPop collectible';
   const href=p.collection_slug?collectionHref({slug:p.collection_slug}):'/collections';
-  return '<a class="selected-work-card '+(index===0?'selected-work-feature':'')+'" href="'+esc(href)+'"><div class="selected-work-media">'+
-    image(p.thumbnail_url,label)+(p.has_access?'<span class="work-access">IN YOUR LIBRARY</span>':'')+
+  return '<a class="selected-work-card '+(index===0?'selected-work-feature':'')+'" href="'+esc(href)+'"'+previewAttrs(label,p.thumbnail_url,findListing(p))+'><div class="selected-work-media">'+
+    image(p.thumbnail_url,label)+
     '<span class="selected-work-shade"></span><span class="selected-work-label">'+esc(label)+'</span></div></a>';
 }
 function collectionCard(c,models,snapshotItems=[]){
@@ -96,7 +98,7 @@ async function loadHome(){
   const publishedSlugs=new Set(collections.map(c=>c.slug));
   const selectedPool=Object.entries(snapshot).filter(([collectionSlug])=>publishedSlugs.has(collectionSlug)).flatMap(([collectionSlug,items])=>{
     return (items||[]).filter(item=>item.imageUrl).map((item,index)=>({
-      thumbnail_url:item.imageUrl,collection_slug:collectionSlug,
+      thumbnail_url:item.imageUrl,collection_slug:collectionSlug,public_preview_url:item.url,
       display_label:displayTitle(item.title)||'CyberPop collectible',
       published_at:item.publishedAt||collectionSlug+'-01',position:index
     }));
@@ -104,7 +106,7 @@ async function loadHome(){
   selectedPool.sort((a,b)=>String(b.published_at).localeCompare(String(a.published_at)));
   const dbSelected=models.map(p=>({
     ...p,collection_slug:collections.find(c=>c.id===p.collection_id)?.slug,
-    display_label:displayTitle(p.public_title)||'CyberPop collectible'
+    display_label:displayTitle(p.public_title)||'CyberPop collectible',public_preview_url:findListing(p,snapshot[collections.find(c=>c.id===p.collection_id)?.slug]||[])
   }));
   // Prioritize the current collection; fill remaining slots with selected real releases.
   const curatedNames=['dr doom','magneto','bojack','loki','venom','dante','vergil','frieren','sentinel'];
