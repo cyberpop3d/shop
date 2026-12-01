@@ -1,8 +1,18 @@
 <!doctype html>
 <html lang="en"><head><script>
 (function () {
-  if (window.location.hostname === "landing.cyberpopstudio.com" && window.location.pathname === "/") {
-    window.location.replace("/landing/index.html");
+  var host = window.location.hostname;
+  var root = window.location.pathname === "/" || window.location.pathname === "/index.html";
+  if (host === "landing.cyberpopstudio.com" && window.location.pathname === "/") {
+    window.location.replace("/landing/index.html" + window.location.search + window.location.hash);
+    return;
+  }
+  if (!root || (host !== "cyberpopstudio.com" && host !== "www.cyberpopstudio.com")) return;
+  var params = new URLSearchParams(window.location.search);
+  if (params.get("view") === "main") return;
+  var completed = document.cookie.split(";").some(function (s) { return s.trim() === "cyberpop_guide_complete=1"; });
+  if (params.get("guide") === "1" || !completed) {
+    window.location.replace("https://landing.cyberpopstudio.com/landing?reopen=1");
   }
 })();
 </script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b0c"><title>CyberPop Studio — Multipart 3D Printable Collectibles</title><meta name="description" content="Explore CyberPop Studio’s monthly collections of multipart, color-separated 3D printable characters. No AMS required. Browse collections and custom design services."><link rel="canonical" href="https://cyberpopstudio.com/"><meta property="og:title" content="CyberPop Studio — Collectible 3D Printable Designs"><meta property="og:description" content="Bold forms. Made to print. Explore our monthly collections and custom designs."><meta property="og:image" content="https://cyberpopstudio.com/images/cults/2026-09.webp"><meta property="og:type" content="website"><link rel="preconnect" href="https://fbi.cults3d.com" crossorigin><link rel="stylesheet" href="/site.css"><script defer src="/public-languages.js"></script><style>html.gate-open{overflow:hidden}.guide-gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:#090b10;clip-path:circle(150% at var(--rx,50%) var(--ry,50%));transition:clip-path .85s cubic-bezier(.76,0,.24,1),opacity .55s ease;--px:50%;--py:50%;--rx:50%;--ry:50%}
