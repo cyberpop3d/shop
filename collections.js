@@ -18,7 +18,7 @@ function card(c){
   const media=mosaicMedia(c,items,artwork);
   return '<a class="collection-tile collection-mosaic-tile" href="/collection?slug='+encodeURIComponent(c.slug)+'"><div class="collection-tile-media '+(!artwork?'unfilled':'')+'">'+media+
     (c.is_latest_collection?'<span class="collection-ongoing"><i></i>ONGOING COLLECTION</span>':'')+
-    '<span class="collection-mosaic-gradient"></span><span class="collection-mosaic-title"><small>'+esc(c.slug)+'</small><strong>'+esc(c.display_name)+' Collection</strong></span><span class="collection-open">VIEW COLLECTION ↗</span></div><div class="collection-tile-copy"><span class="eyebrow">'+esc(String(c.month).padStart(2,'0'))+' / '+esc(c.year)+'</span><h3>'+esc(c.display_name)+'</h3><p>'+Number(c.product_count||items.length)+' models'+(c.has_access?' · IN YOUR LIBRARY':'')+'</p></div></a>';
+    '<span class="collection-mosaic-gradient"></span><span class="collection-mosaic-title"><small>'+esc(c.slug)+'</small><strong>'+esc(c.display_name)+' Collection</strong></span><span class="collection-open">VIEW COLLECTION ↗</span></div><div class="collection-tile-copy"><span class="eyebrow">'+esc(String(c.month).padStart(2,'0'))+' / '+esc(c.year)+'</span><h3>'+esc(c.display_name)+'</h3><p>'+Number(c.product_count||items.length)+' models'+'</p></div></a>';
 }
 function render(){
   const grid=document.querySelector('#collectionsGrid');
