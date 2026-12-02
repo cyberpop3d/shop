@@ -163,42 +163,42 @@ function currentLanguage() {
 const cyberpopPrintNotice = {
   "en": [
     "BEFORE YOU PRINT",
-    "Feel free to change the orientation of a part or use the Cut tool if needed. We've made a lot of progress with print optimization and ease of printing across all our models from the past three months. With some older models, a quick adjustment in your slicer can save a lot of support material.",
+    "Feel free to change the orientation of a part or use the Cut tool if needed. We've made a lot of progress with print optimization and ease of printing across all our models released after September 2026. With some older models, a quick adjustment in your slicer can save a lot of support material.",
     "Still having trouble? Send us a screenshot of the part on Instagram. We'll either update the model or help you sort it out live."
   ],
   "pt": [
     "ANTES DE IMPRIMIR",
-    "Fique à vontade para mudar a orientação de uma peça ou usar a ferramenta de corte, se precisar. Melhoramos bastante a otimização e a facilidade de impressão em todos os modelos dos últimos três meses. Em alguns modelos antigos, um ajuste rápido no slicer pode economizar bastante material de suporte.",
+    "Fique à vontade para mudar a orientação de uma peça ou usar a ferramenta de corte, se precisar. Melhoramos bastante a otimização e a facilidade de impressão em todos os modelos lançados após setembro de 2026. Em alguns modelos antigos, um ajuste rápido no slicer pode economizar bastante material de suporte.",
     "Ainda com dificuldades? Mande uma captura de tela da peça pelo Instagram. Vamos atualizar o modelo ou ajudar você a resolver o problema ao vivo."
   ],
   "es": [
     "ANTES DE IMPRIMIR",
-    "Puedes cambiar la orientación de una pieza o usar la herramienta de corte si lo necesitas. Hemos mejorado mucho la optimización y la facilidad de impresión de todos nuestros modelos de los últimos tres meses. En algunos modelos antiguos, un pequeño ajuste en el laminador puede ahorrar mucho material de soporte.",
+    "Puedes cambiar la orientación de una pieza o usar la herramienta de corte si lo necesitas. Hemos mejorado mucho la optimización y la facilidad de impresión de todos nuestros modelos publicados después de septiembre de 2026. En algunos modelos antiguos, un pequeño ajuste en el laminador puede ahorrar mucho material de soporte.",
     "¿Sigues teniendo problemas? Envíanos una captura de pantalla de la pieza por Instagram. Actualizaremos el modelo o te ayudaremos a solucionarlo en directo."
   ],
   "de": [
     "VOR DEM DRUCK",
-    "Du kannst die Ausrichtung eines Teils ändern oder bei Bedarf das Schneidewerkzeug nutzen. Bei allen Modellen der letzten drei Monate haben wir die Druckoptimierung und die Druckbarkeit deutlich verbessert. Bei älteren Modellen kann eine kleine Anpassung im Slicer viel Stützmaterial sparen.",
+    "Du kannst die Ausrichtung eines Teils ändern oder bei Bedarf das Schneidewerkzeug nutzen. Bei allen Modellen die nach September 2026 veröffentlicht wurden, haben wir die Druckoptimierung und die Druckbarkeit deutlich verbessert. Bei älteren Modellen kann eine kleine Anpassung im Slicer viel Stützmaterial sparen.",
     "Du hast weiterhin Probleme? Schick uns einen Screenshot des Teils auf Instagram. Wir aktualisieren das Modell oder helfen dir direkt bei der Lösung."
   ],
   "fr": [
     "AVANT D’IMPRIMER",
-    "N’hésite pas à modifier l’orientation d’une pièce ou à utiliser l’outil de découpe si besoin. On a beaucoup amélioré l’optimisation et la facilité d’impression de tous nos modèles des trois derniers mois. Pour certains anciens modèles, un petit ajustement dans le slicer peut économiser beaucoup de supports.",
+    "N’hésite pas à modifier l’orientation d’une pièce ou à utiliser l’outil de découpe si besoin. On a beaucoup amélioré l’optimisation et la facilité d’impression de tous nos modèles sortis après septembre 2026. Pour certains anciens modèles, un petit ajustement dans le slicer peut économiser beaucoup de supports.",
     "Toujours un souci ? Envoie-nous une capture d’écran de la pièce sur Instagram. On mettra le modèle à jour ou on t’aidera à résoudre le problème en direct."
   ],
   "it": [
     "PRIMA DI STAMPARE",
-    "Puoi cambiare l’orientamento di un pezzo o usare lo strumento di taglio se necessario. Abbiamo migliorato molto l’ottimizzazione e la facilità di stampa di tutti i modelli degli ultimi tre mesi. Per alcuni modelli più vecchi, una piccola modifica nello slicer può far risparmiare molto materiale di supporto.",
+    "Puoi cambiare l’orientamento di un pezzo o usare lo strumento di taglio se necessario. Abbiamo migliorato molto l’ottimizzazione e la facilità di stampa di tutti i modelli pubblicati dopo settembre 2026. Per alcuni modelli più vecchi, una piccola modifica nello slicer può far risparmiare molto materiale di supporto.",
     "Hai ancora problemi? Mandaci uno screenshot del pezzo su Instagram. Aggiorneremo il modello o ti aiuteremo a risolvere il problema in diretta."
   ],
   "pl": [
     "PRZED DRUKOWANIEM",
-    "W razie potrzeby możesz zmienić orientację części lub użyć narzędzia do cięcia. Znacznie poprawiliśmy optymalizację i łatwość druku wszystkich modeli z ostatnich trzech miesięcy. W przypadku starszych modeli drobna zmiana w slicerze może oszczędzić sporo materiału podporowego.",
+    "W razie potrzeby możesz zmienić orientację części lub użyć narzędzia do cięcia. Znacznie poprawiliśmy optymalizację i łatwość druku wszystkich modeli wydanych po wrześniu 2026 roku. W przypadku starszych modeli drobna zmiana w slicerze może oszczędzić sporo materiału podporowego.",
     "Nadal masz problem? Wyślij nam zrzut ekranu części na Instagramie. Zaktualizujemy model lub pomożemy Ci rozwiązać problem na żywo."
   ],
   "ja": [
     "プリントする前に",
-    "必要に応じてパーツの向きを変えたり、カットツールを使ったりしてみてください。直近3か月のすべてのモデルでは、プリントの最適化と印刷のしやすさが大きく向上しています。古いモデルでも、スライサーで少し調整するだけでサポート材を大幅に減らせる場合があります。",
+    "必要に応じてパーツの向きを変えたり、カットツールを使ったりしてみてください。2026年10月以降に公開したすべてのモデルでは、プリントの最適化と印刷のしやすさが大きく向上しています。古いモデルでも、スライサーで少し調整するだけでサポート材を大幅に減らせる場合があります。",
     "それでも問題がある場合は、パーツのスクリーンショットをInstagramのDMで送ってください。モデルを更新するか、直接サポートして解決のお手伝いをします。"
   ]
 };
