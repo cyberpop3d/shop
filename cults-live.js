@@ -16,7 +16,14 @@ function publishedCollectionRows(collections){
     .sort((a,b)=>String(b.starts_on).localeCompare(String(a.starts_on)));
 }
 
-function targetCollectionSlug(item,collections,snapshot){
+// The December 2026 collection starts with Batman Who Laughs, not a calendar offset.
+function decemberBoundary(items){
+  const batman=(items||[]).find(item=>/\bbatman\s+who\s+laughs\b/i.test(item?.name||item?.title||''));
+  const date=batman?.publishedAt?new Date(batman.publishedAt):null;
+  return date&&!Number.isNaN(date.getTime())?date:new Date('2026-12-01T00:00:00Z');
+}
+
+function targetCollectionSlug(item,collections,snapshot,decemberStart){
   const date=item?.publishedAt?new Date(item.publishedAt):null;
   const rows=publishedCollectionRows(collections);
   if(date&&!Number.isNaN(date.getTime())){
@@ -26,6 +33,9 @@ function targetCollectionSlug(item,collections,snapshot){
     if(date>=new Date('2026-10-25T00:00:00Z')&&date<new Date('2026-11-01T00:00:00Z')){
       const boundarySlug=date<=new Date('2026-10-30T21:15:34Z')?'2026-10':'2026-11';
       if(rows.some(collection=>collection.slug===boundarySlug))return boundarySlug;
+    }
+    if(date>=new Date('2026-11-01T00:00:00Z')&&date<new Date('2027-01-01T00:00:00Z')){
+      return date>=decemberStart?'2026-12':'2026-11';
     }
     for(const collection of rows){
       const start=new Date(String(collection.starts_on)+'T00:00:00Z');
@@ -49,12 +59,13 @@ export function mergeLiveCults(snapshot,liveItems,collections){
     if(item?.url)known.add('url:'+item.url);
   });
 
+  const decemberStart=decemberBoundary([...liveItems,...Object.values(merged).flat()]);
   const additions={};
   for(const item of liveItems){
     const idKey=item?.externalId?'id:'+item.externalId:null;
     const urlKey=item?.url?'url:'+item.url:null;
     if((idKey&&known.has(idKey))||(urlKey&&known.has(urlKey)))continue;
-    const slug=targetCollectionSlug(item,collections,merged);
+    const slug=targetCollectionSlug(item,collections,merged,decemberStart);
     if(!slug)continue;
     if(!additions[slug])additions[slug]=[];
     additions[slug].push({
